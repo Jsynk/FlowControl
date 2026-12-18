@@ -13,6 +13,7 @@
                 Console.WriteLine("1. Get ticket price for one person");
                 Console.WriteLine("2. Get ticket price for multiple persons");
                 Console.WriteLine("3. Repeat what I say 10 times");
+                Console.WriteLine("4. Print the 3rd word in my sentence");
                 string? input = Console.ReadLine();
                 switch (input)
                 {
@@ -161,6 +162,29 @@
                                 Console.Write(", ");
                             }
                         }
+                        Console.WriteLine("\nPress any key to go back.");
+                        Console.ReadKey();
+                        break;
+                    case "4":
+                        Console.Clear();
+                        bool validSentenceAmount = false;
+                        Console.WriteLine("Type a sentece with 3 words at least:");
+                        string[] words = [];
+                        do
+                        {
+                            string? sentenceInput = Console.ReadLine() ?? "";
+                            words = sentenceInput.Split(' ');
+                            if (words.Length >= 3)
+                            {
+                                validSentenceAmount = true;
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid input try again.");
+                            }
+                        }
+                        while (!validSentenceAmount);
+                        Console.WriteLine($"The words in the sentece is \"{words[2]}\"");
                         Console.WriteLine("\nPress any key to go back.");
                         Console.ReadKey();
                         break;
