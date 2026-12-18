@@ -93,7 +93,7 @@
                         {
                             bool validAgeInput = false;
                             int currentAge = 0;
-                            Console.WriteLine($"Type the person {i+1} age:");
+                            Console.WriteLine($"Type the person {i + 1} age:");
                             do
                             {
                                 string? ageInput = Console.ReadLine();
@@ -152,11 +152,16 @@
                             }
                         }
                         while (!validRepeatAmount);
-                        for (int i = 0; i < 10; i++)
+                        int repeatAmount = 10;
+                        for (int i = 0; i < repeatAmount; i++)
                         {
-                            Console.WriteLine($"{i+1}. {repeatInput}");
+                            Console.Write($"{i + 1}. {repeatInput}");
+                            if (i < repeatAmount-1)
+                            {
+                                Console.Write(", ");
+                            }
                         }
-                        Console.WriteLine("Press any key to go back.");
+                        Console.WriteLine("\nPress any key to go back.");
                         Console.ReadKey();
                         break;
                     default:
