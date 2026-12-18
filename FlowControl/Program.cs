@@ -12,6 +12,7 @@
                 Console.WriteLine("0. Exit");
                 Console.WriteLine("1. Get ticket price for one person");
                 Console.WriteLine("2. Get ticket price for multiple persons");
+                Console.WriteLine("3. Repeat what I say 10 times");
                 string? input = Console.ReadLine();
                 switch (input)
                 {
@@ -130,6 +131,31 @@
 
                         Console.WriteLine($"Amount of persons: {amount}");
                         Console.WriteLine($"Total price: {totalPrice}sek");
+                        Console.WriteLine("Press any key to go back.");
+                        Console.ReadKey();
+                        break;
+                    case "3":
+                        Console.Clear();
+                        bool validRepeatAmount = false;
+                        Console.WriteLine("Type what will be repeated 10 times:");
+                        string? repeatInput;
+                        do
+                        {
+                            repeatInput = Console.ReadLine();
+                            if (!repeatInput.IsWhiteSpace())
+                            {
+                                validRepeatAmount = true;
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid input try again.");
+                            }
+                        }
+                        while (!validRepeatAmount);
+                        for (int i = 0; i < 10; i++)
+                        {
+                            Console.WriteLine($"{i+1}. {repeatInput}");
+                        }
                         Console.WriteLine("Press any key to go back.");
                         Console.ReadKey();
                         break;
